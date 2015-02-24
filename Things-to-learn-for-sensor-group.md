@@ -8,13 +8,11 @@ The Siemens Network of Things Research Group will help us and we would like to i
 
 **SIEMENS' activity stream platform**
 
-* http://russet.ischool.berkeley.edu:8080/webresources/apidoc/
-
 You can reach the current ASbase implementation directly on http://russet.ischool.berkeley.edu:8080
 
  - Most of the API is in JSON – only the index page is also rendered as HTML
- - The linked API description should contain all information you need for talking to it
- - The query endpoint (see APIdoc) currently only returns 100 activities – this will be replaced by a proper pagination API soon
+ - The platform's API description should contain all information you need for talking to it, here it is: http://russet.ischool.berkeley.edu:8080/webresources/apidoc/
+ - The /query endpoint currently only 100 activities at a time. To get more, you'll need to use its pagination API (see API Doc)
 
 **OS**
 
