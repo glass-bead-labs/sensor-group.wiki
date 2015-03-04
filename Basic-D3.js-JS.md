@@ -17,3 +17,9 @@ Here are a few things, we will probably not touch today but they are good to kno
 * prototypical inheritance
 * closure
 * callback function
+* CORS
+
+
+Here is the cleaned up code from yesterday's session.
+
+http://bl.ocks.org/postfalk/f0d3ceddd49f0c6fa029
