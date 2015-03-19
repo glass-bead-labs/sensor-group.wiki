@@ -1,0 +1,123 @@
+**Installation**
+
+Documentation is here http://www.postgresql.org/
+
+The installation examples below already include postgis (does not hurt to do load it right from the start).
+
+*Ubuntu*
+```
+sudo apt-add-repository ppa:ubuntugis/ubuntugis-unstable
+sudo apt-get install postgresql-9.3-postgis-2
+```
+
+*MacOS*
+
+Try :  ```http://postgresapp.com/```
+
+You can also install it using homebrew:
+
+```
+brew install postgis
+```
+@davclark Any chance to confirm the Mac installation steps? Thx
+
+**Command line basics**
+
+Use postgres user with peer authentication (peer authentication means that database user and system user have the same name):
+
+```
+sudo -u postgres psql
+```
+
+should give you a prompt, exit with
+
+```
+\q
+```
+
+Use SQL from command line:
+
+```
+sudo -u postgres psql -c "CREATE DATABASE addresses;" 
+sudo -u postgres psql -c "CREATE USER dbuser LOGIN;"
+sudo -u postgres psql -c "ALTER DATABASE addresses OWNER TO dbuser;"
+sudo -u postgres psql -c "ALTER USER dbuser PASSWORD 'unsicher';"
+```
+(never forget the ';' which concludes a SQL COMMAND, beware of SQL injection, 
+http://hackaday.com/2014/04/04/sql-injection-fools-speed-traps-and-clears-your-record/, of 
+course this is somewhat a joke)
+
+Connect to specific database:
+
+```
+sudo -u postgres psql addresses -c "CREATE SEQUENCE serial START 1;"
+```
+
+With a specific user:
+
+```
+psql addresses -U dbuser -c "CREATE TABLE people ( \
+    id integer PRIMARY KEY DEFAULT nextval('serial'), \
+    first_name varchar(30),  \
+    last_name varchar(30));"
+```
+
+* Now it is all the sudden a capital -U flag, well psql is a different command than sudo
+* Whoopsie, this will probably fail, since we need to allow password authentication first
+
+**Setting up password authentication**
+
+Edit /etc/postgresql/9.3/main/pg_hba.conf as root user, e.g.
+
+```sudo gedit /etc/postgresql/9.3/main/pg_hba.conf```
+
+and add 
+
+```
+TYPE      DATABASE   USER    ADDRESS   METHOD
+
+local     all        all               md5
+```
+
+... where the permissions are set (in this case, all local users can access all local databases via password authentication). *However* the user still has to be allowed to access the particular database and table.
+
+Restart the postgresql service in order to make changes available:
+
+```
+sudo service postgresql restart
+```
+
+
+Now try the example above again.
+
+**Making life easier: pgadmin***
+
+Yes, there is a graphic interface you can use to access your databases. It uses password authentication and the user postgres. At this point postgres (using peer authentication) does not have a password. So let's create one ...
+
+```
+sudo -u postgres psql
+```
+
+At the prompt 
+
+```
+\password
+```
+
+Change the password to postgres (or anything) and quit with.
+
+```
+\q
+```
+
+Now you can under *Ubuntu/Debian*
+
+```
+sudo apt-get install pgadmin3
+```
+
+*Mac* see here http://www.pgadmin.org/download/macosx.php
+*Windows* see here http://www.pgadmin.org/download/windows.php
+
+Run ```pgadmin``` and see whether it a opens and whether you can connect to local host.
+
