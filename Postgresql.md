@@ -139,9 +139,32 @@ https://gist.githubusercontent.com/postfalk/f26f70996679504c61a3/raw/7a4cd2ce0a1
 
 ```sql
 COPY people(last_name, first_name, street, city, state, zip_code) 
-	FROM '/home/falk/projects/sqlintro/people.csv' 
-	DELIMITER ',' CSV HEADER;
+    FROM '/home/falk/projects/sqlintro/people.csv' 
+    DELIMITER ',' CSV HEADER;
 ```
+
+**Transactions**
+
+Sequence of SQL commands that are executed while one connection is open and that will be rolled back if the entire transaction fails.
+
+BEGIN
+   DROP TABLE IF EXISTS people;
+   DROP SEQUENCE IF EXISTS serial;
+   CREATE SEQUENCE serial START 1;
+   CREATE TABLE people ( 
+      id integer PRIMARY KEY DEFAULT nextval('serial'),
+      first_name varchar(30), 
+      last_name varchar(30), 
+      street varchar(30),
+      city varchar(30),
+      state varchar(2),
+      zip_code varchar(30));
+   COPY people(last_name, first_name, street, city, state, zip_code) 
+      FROM '/home/falk/projects/sqlintro/people.csv' 
+      DELIMITER ',' CSV HEADER;
+COMMIT;
+    
+
 
 
 
