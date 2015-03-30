@@ -60,10 +60,11 @@ With a specific user:
 psql addresses -U dbuser -c "CREATE TABLE people ( \
     id integer PRIMARY KEY DEFAULT nextval('serial'), \
     first_name varchar(30),  \
-    last_name varchar(30),
-    street varchar(30),
-    city varchar(30),
-    zip_code varchare(30);"
+    last_name varchar(30), \
+    street varchar(30), \
+    city varchar(30), \
+    state varchar(2), \
+    zip_code varchar(30));"
 ```
 
 * Now it is all the sudden a capital -U flag, well psql is a different command than sudo
@@ -127,11 +128,17 @@ Run ```pgadmin``` and see whether it a opens and whether you can connect to loca
 
 **Loading some data**
 
-Find example file here 
+Get example files:
+
+git clone https://gist.github.com/f26f70996679504c61a3.git sqlintro
 
 https://gist.githubusercontent.com/postfalk/f26f70996679504c61a3/raw/7a4cd2ce0a1b196f507113e9ee93cea5d0bf8318/people.csv
 
 *Loading .csv file*
+
+```sql
+COPY people(last_name, first_name, street, city, state, zip_code) FROM '/home/falk/projects/sqlintro/people.csv' DELIMITER ',' CSV HEADER;
+```
 
 
 
