@@ -123,7 +123,9 @@ Run ```pgadmin``` and see whether it a opens and whether you can connect to loca
 
 **Loading some data**
 
-Find example files here https://gist.github.com/postfalk/f26f70996679504c61a3/download# and extract to a working directory.
+Find example file here 
+
+https://gist.githubusercontent.com/postfalk/f26f70996679504c61a3/raw/7a4cd2ce0a1b196f507113e9ee93cea5d0bf8318/people.csv
 
 *Loading .csv file*
 
