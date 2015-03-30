@@ -147,6 +147,8 @@ COPY people(last_name, first_name, street, city, state, zip_code)
 
 Sequence of SQL commands that are executed while one connection is open and that will be rolled back if the entire transaction fails.
 
+
+```sql
 BEGIN
    DROP TABLE IF EXISTS people;
    DROP SEQUENCE IF EXISTS serial;
@@ -163,6 +165,7 @@ BEGIN
       FROM '/home/falk/projects/sqlintro/people.csv' 
       DELIMITER ',' CSV HEADER;
 COMMIT;
+```
     
 
 
