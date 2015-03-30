@@ -39,7 +39,7 @@ should give you a prompt, exit with
 
 Use SQL from command line:
 
-```
+```sh
 sudo -u postgres psql -c "CREATE DATABASE addresses;" 
 sudo -u postgres psql -c "CREATE USER dbuser LOGIN;"
 sudo -u postgres psql -c "ALTER DATABASE addresses OWNER TO dbuser;"
@@ -51,13 +51,13 @@ course this is somewhat a joke)
 
 Connect to specific database:
 
-```
+```sh
 sudo -u postgres psql addresses -c "CREATE SEQUENCE serial START 1;"
 ```
 
 With a specific user:
 
-```
+```sh
 psql addresses -U dbuser -c "CREATE TABLE people ( \
     id integer PRIMARY KEY DEFAULT nextval('serial'), \
     first_name varchar(30),  \
