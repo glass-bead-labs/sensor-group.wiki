@@ -19,7 +19,8 @@ You can also install it using homebrew:
 ```
 brew install postgis
 ```
-@davclark Any chance to confirm the Mac installation steps? Thx
+
+There is also a nice online resource www.sqlfiddle.com to test basic SQL.
 
 **Command line basics**
 
@@ -59,7 +60,10 @@ With a specific user:
 psql addresses -U dbuser -c "CREATE TABLE people ( \
     id integer PRIMARY KEY DEFAULT nextval('serial'), \
     first_name varchar(30),  \
-    last_name varchar(30));"
+    last_name varchar(30),
+    street varchar(30),
+    city varchar(30),
+    zip_code varchare(30);"
 ```
 
 * Now it is all the sudden a capital -U flag, well psql is a different command than sudo
