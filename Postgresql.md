@@ -149,7 +149,7 @@ Sequence of SQL commands that are executed while one connection is open and that
 
 
 ```sql
-BEGIN
+BEGIN;
    DROP TABLE IF EXISTS people;
    DROP SEQUENCE IF EXISTS serial;
    CREATE SEQUENCE serial START 1;
@@ -166,7 +166,51 @@ BEGIN
       DELIMITER ',' CSV HEADER;
 COMMIT;
 ```
-    
+
+**SELECTING DATA**
+
+*Most basic*
+
+```sql
+SELECT * FROM people;
+```
+*Only specified fields in specific order*
+
+```sql
+SELECT first_name, last_name FROM people;
+
+*Rename return fields*
+
+```sql
+SELECT first_name AS name, last_name AS family FROM people;
+```
+
+*The returns from selections are tables itself:*
+
+```sql
+SELECT * FROM (SELECT first_name FROM people) AS new_table;
+```
+
+**Querying and Subsetting**
+
+```sql
+SELECT * FROM people WHERE city='Berlin';
+SELECT * FROM people WHERE first_name like 'U%';
+SELECT * FROM people WHERE zip_code > 30000::str;
+SELECT * FROM people WHERE zip_code > CAST(30000 AS VARCHAR);
+SELECT * FROM people ORDER BY zip_code, first_name;
+SELECT * FROM people ORDER BY zip_code DESC, first_name ASC;
+SELECT DISTINCT city FROM people;
+SELECT * FROM people LIMIT 2;
+SELECT * FROM people LIMIT 2 OFFSET 2;
+```
+
+
+
+
+
+
+***"Atomic" change to the database INSERT, DELETE*** 
 
 
 
