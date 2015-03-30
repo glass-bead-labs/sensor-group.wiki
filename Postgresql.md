@@ -4,6 +4,12 @@ Documentation is here http://www.postgresql.org/
 
 The installation examples below already include postgis (does not hurt to do load it right from the start).
 
+If you already have PostgreSQL on your system you could test with
+
+```
+sudo -u postgres psql -c "SELECT version();"
+```
+
 *Ubuntu*
 
 ```sh
@@ -215,6 +221,10 @@ SELECT city, count(*) AS count FROM people GROUP BY city;
 SELECT MIN(first_name) FROM people;
 ```
 
+**Formatting output**
+
+SELECT row_to_json(*) FROM people; 
+
 
 **"Atomic" change to the database INSERT, DELETE**
 
@@ -246,4 +256,17 @@ Guess what this hellish command will do?
 ```sql
 INSERT INTO people SELECT id + 30, last_name, first_name, street, city, state, zip_code FROM people;
 ```
+
+**Now the real thing: Relations, constraints, joins**
+
+**Constraints**
+
+We already created a primary key constraint in the example above which is a combination of a UNIQUE and a NOT NULL constraint. And of course you can create a custom constraint. In the following I will demonstrate one of the most important constraints, FOREIGN KEY constraints. 
+
+A foreign key constraints basically says that a value will not be accepted in a column unless it is represented in another table. 
+
+Let's just create a table of states, I already prepared an sql file called states.sql. 
+
+
+
 
