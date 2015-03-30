@@ -137,7 +137,9 @@ https://gist.githubusercontent.com/postfalk/f26f70996679504c61a3/raw/7a4cd2ce0a1
 *Loading .csv file*
 
 ```sql
-COPY people(last_name, first_name, street, city, state, zip_code) FROM '/home/falk/projects/sqlintro/people.csv' DELIMITER ',' CSV HEADER;
+COPY people(last_name, first_name, street, city, state, zip_code) 
+	FROM '/home/falk/projects/sqlintro/people.csv' 
+	DELIMITER ',' CSV HEADER;
 ```
 
 
