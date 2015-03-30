@@ -5,7 +5,8 @@ Documentation is here http://www.postgresql.org/
 The installation examples below already include postgis (does not hurt to do load it right from the start).
 
 *Ubuntu*
-```
+
+```sh
 sudo apt-add-repository ppa:ubuntugis/ubuntugis-unstable
 sudo apt-get install postgresql-9.3-postgis-2
 ```
