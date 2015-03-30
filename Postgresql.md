@@ -267,6 +267,12 @@ A foreign key constraints basically says that a value will not be accepted in a 
 
 Let's just create a table of states, I already prepared an sql file called states.sql. 
 
+Load with 
+
+```sh
+sudo -u postgres psql addresses -f states.sql
+```
+
 
 
 
