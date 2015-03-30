@@ -174,10 +174,12 @@ COMMIT;
 ```sql
 SELECT * FROM people;
 ```
+
 *Only specified fields in specific order*
 
 ```sql
 SELECT first_name, last_name FROM people;
+```
 
 *Rename return fields*
 
@@ -205,13 +207,43 @@ SELECT * FROM people LIMIT 2;
 SELECT * FROM people LIMIT 2 OFFSET 2;
 ```
 
+**Aggregating**
+
+```sql
+SELECT COUNT(*) FROM people;
+SELECT city, count(*) AS count FROM people GROUP BY city;
+SELECT MIN(first_name) FROM people;
+```
 
 
+**"Atomic" change to the database INSERT, DELETE**
 
+```sql
+DELETE FROM people;
+```
 
+Whoopsie, everything gone!
 
-***"Atomic" change to the database INSERT, DELETE*** 
+```sql
+DELETE FROM people WHERE first_name like 'Erika';
+```
 
+```sql
+INSERT INTO people (first_name, last_name, street, city, state, zip_code) 
+    VALUES ('Erika', 'Mustermann', '2030 Main Street', 'Berlin', 'OH', '45000');
+```
 
+or (careful)
 
+```sql
+INSERT INTO people 
+    VALUES (20, 'Erika', 'Mustermann', '2030 Main Street', 'Berlin', 'OH', '45000');
+```
+
+In the last case it must exactly match the schema, but you can actually insert entire tables. 
+Guess what this hellish command will do?
+
+```sql
+INSERT INTO people SELECT id + 30, last_name, first_name, street, city, state, zip_code FROM people;
+```
 
