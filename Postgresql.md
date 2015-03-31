@@ -317,6 +317,18 @@ The example shows a one-to-one relationship, for one-to-many see INNER JOIN, OUT
 
 Run normalize.sql
 
+```sql 
+BEGIN;
+	ALTER TABLE people DROP COLUMN IF EXISTS state_id;
+	ALTER TABLE people ADD COLUMN state_id integer; 
+	UPDATE people AS b SET state_id = a.id 
+		FROM states AS a
+		WHERE b.state = a.abbr;
+	ALTER TABLE people ADD FOREIGN KEY(state_id) REFERENCES states;
+	ALTER TABLE people DROP state;
+COMMIT;
+```
+
 
 
 
