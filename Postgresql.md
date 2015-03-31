@@ -35,8 +35,8 @@ From http://www.enterprisedb.com/products-services-training/pgdownload#windows
 I picked the InstallerVersion 9.3.6 for Win x86-64.
 When asked, create superuser postgres with password postgres (for now), leave the port (5432) alone.
 
-To add Postgis install 
-
+To add Postgis, use the stack builder offered at the end of installation or install: 
+http://download.osgeo.org/postgis/windows/pg93/postgis-bundle-pg93x64-setup-2.1.5-2.exe
 
 There is also a nice online resource www.sqlfiddle.com to test basic SQL.
 
