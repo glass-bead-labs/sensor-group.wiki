@@ -250,6 +250,12 @@ INSERT INTO people
     VALUES (20, 'Erika', 'Mustermann', '2030 Main Street', 'Berlin', 'OH', '45000');
 ```
 
+and
+
+```sql
+UPDATE people SET last_name='Musterfrau' WHERE first_name='Erika';
+```
+
 In the last case it must exactly match the schema, but you can actually insert entire tables. 
 Guess what this hellish command will do?
 
@@ -328,6 +334,12 @@ BEGIN;
 	ALTER TABLE people DROP state;
 COMMIT;
 ```
+
+***Create Views for query simplification***
+
+DROP VIEW IF EXISTS people2;
+CREATE VIEW people2 AS SELECT first_name, last_name, city, nam AS state FROM people AS a JOIN states AS b ON a.state_id=b.id;
+SELECT * FROM people2;
 
 
 
