@@ -137,9 +137,9 @@ Run ```pgadmin``` and see whether it a opens and whether you can connect to loca
 
 Get example files:
 
+```
 git clone https://gist.github.com/f26f70996679504c61a3.git sqlintro
-
-https://gist.githubusercontent.com/postfalk/f26f70996679504c61a3/raw/7a4cd2ce0a1b196f507113e9ee93cea5d0bf8318/people.csv
+```
 
 *Loading .csv file*
 
@@ -269,8 +269,13 @@ Let's just create a table of states, I already prepared an sql file called state
 
 Load with 
 
-```sh
+```shth
 sudo -u postgres psql addresses -f states.sql
+```
+
+Now we can add a constraint to the state field of peoples that allows only for abbreviations that appear in the states table:
+
+```
 ```
 
 
