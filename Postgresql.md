@@ -275,7 +275,8 @@ sudo -u postgres psql addresses -f states.sql
 
 Now we can add a constraint to the state field of peoples that allows only for abbreviations that appear in the states table:
 
-```
+```sql
+ALTER TABLE people ADD FOREIGN KEY(state) REFERENCES states(abbr); 
 ```
 
 
