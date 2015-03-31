@@ -27,6 +27,12 @@ You can also install it using homebrew:
 brew install postgis
 ```
 
+*Windows*
+
+Install following packages:
+
+
+
 There is also a nice online resource www.sqlfiddle.com to test basic SQL.
 
 **Command line basics**
