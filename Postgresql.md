@@ -335,7 +335,7 @@ BEGIN;
 COMMIT;
 ```
 
-***Create Views for query simplification***
+**Create Views for query simplification**
 
 ```sql
 DROP VIEW IF EXISTS people2;
@@ -346,6 +346,25 @@ CREATE VIEW people2 AS
 SELECT * FROM people2;
 ```
 
+Talk about INDEXING, VACUUMING, ANALYZING, QUERY ANALYSIS
+
+***How to access from scripting languages***
+
+Example python
+
+```python
+import psycopg2
+
+con = None
+
+try:
+    con = psycopg2.connect(database='addresses', user='dbuser', password='unsicher')
+    cur = con.cursor()
+    cur.execute('SELECpsycopg2.ErrorT * FROM people2')
+    print cur.fetchall()
+except psycopg2.DatabaseError, e:
+    print 'Error %s' % e
+```
 
 
 
