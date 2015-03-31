@@ -268,15 +268,23 @@ INSERT INTO people
 
 and
 
-```sql
-UPDATE people SET last_name='Musterfrau' WHERE first_name='Erika';
-```
-
 In the last case it must exactly match the schema, but you can actually insert entire tables. 
 Guess what this hellish command will do?
 
 ```sql
 INSERT INTO people SELECT id + 30, last_name, first_name, street, city, state, zip_code FROM people;
+```
+
+And last but not least update:
+
+```sql
+UPDATE people SET last_name='Musterfrau' WHERE first_name='Erika';
+```
+
+To remove all records from a table (without affecting the schema):
+
+```sql
+TRUNCATE people;
 ```
 
 **Now the real thing: Relations, constraints, joins**
@@ -316,6 +324,18 @@ ERROR: insert or update on table "people" violates foreign key constraint "peopl
 SQL state: 23503
 Detail: Key (state)=(XT) is not present in table "states".
 ```
+
+If you try to truncate a table that provides foreign keys it will fail too. Try:
+
+```sql
+   TRUNCATE states;
+   --- BUT
+   TRUNCATE states CASCADE;
+```
+
+Later will truncate all related tables too.
+
+
 
 **Joins**
 
