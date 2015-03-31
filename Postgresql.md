@@ -157,6 +157,9 @@ Get example files:
 git clone https://gist.github.com/f26f70996679504c61a3.git sqlintro
 ```
 
+If you do not have git installed you can also download as zip file from
+here https://gist.github.com/postfalk/f26f70996679504c61a3. (find download GIst)
+
 *Loading .csv file*
 
 ```sql
