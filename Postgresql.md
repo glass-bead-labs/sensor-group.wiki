@@ -27,6 +27,20 @@ You can also install it using homebrew:
 brew install postgis
 ```
 
+Homebrew may not create the database by default, but this command will create the DB in the standard location:
+
+```
+initdb /usr/local/var/postgres
+```
+
+If that database already exists, you can launch postgres like this:
+
+```
+postgres -D /usr/local/var/postgres
+```
+
+If there is a problem, and you're not worried about your data, there is no problem with `rm -rf /usr/local/var/postgres`, and then proceed to `initdb`. There's also a method to register postgres with launchctl, but that's out of scope for this wiki.
+
 *Windows*
 
 Install following packages:
