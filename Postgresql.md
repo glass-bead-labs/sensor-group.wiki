@@ -366,5 +366,5 @@ except psycopg2.DatabaseError, e:
     print 'Error %s' % e
 ```
 
-
+***The modern way - ORMs***
 
