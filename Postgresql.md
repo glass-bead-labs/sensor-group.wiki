@@ -38,6 +38,9 @@ When asked, create superuser postgres with password postgres (for now), leave th
 To add Postgis, use the stack builder offered at the end of installation or install: 
 http://download.osgeo.org/postgis/windows/pg93/postgis-bundle-pg93x64-setup-2.1.5-2.exe
 
+To apply the command examples in window use the SQL shell: It will ask for command line parameters on start.
+For using the defaults push enter (4 times).
+
 There is also a nice online resource www.sqlfiddle.com to test basic SQL.
 
 **Command line basics**
