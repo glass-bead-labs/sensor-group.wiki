@@ -237,10 +237,6 @@ SELECT city, count(*) AS count FROM people GROUP BY city;
 SELECT MIN(first_name) FROM people;
 ```
 
-**Formatting output**
-
-SELECT row_to_json(*) FROM people; 
-
 
 **"Atomic" change to the database INSERT, DELETE**
 
@@ -299,7 +295,7 @@ Let's just create a table of states, I already prepared an sql file called state
 
 Load with 
 
-```shth
+```sh
 sudo -u postgres psql addresses -f states.sql
 ```
 
@@ -400,6 +396,35 @@ try:
     print cur.fetchall()
 except psycopg2.DatabaseError, e:
     print 'Error %s' % e
+```
+
+**Optimization**
+
+* Give postgresql more resources:
+See https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
+Restart database server after changing pg_hba.conf and postgresql.conf. 
+On the command line:
+```
+sudo service postgresql restart
+```
+
+* Maintain database regularly:
+```sql
+VACUUM people;
+ANALYZE people;
+```
+
+* Indexing (it should not be such a small footnote!!!)
+```sql
+CREATE INDEX states_index ON people (state_id);
+```
+Please read up on indexing!!!
+
+* Query analyzer
+```sql
+EXPLAIN ANALYZE VERBOSE (
+   SELECT first_name, nam AS state FROM people AS a JOIN states as b on a.state_id=b.id
+);
 ```
 
 ***The modern way - ORMs***
