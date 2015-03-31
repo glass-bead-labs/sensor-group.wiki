@@ -423,7 +423,9 @@ Please read up on indexing!!!
 * Query analyzer
 ```sql
 EXPLAIN ANALYZE VERBOSE (
-   SELECT first_name, nam AS state FROM people AS a JOIN states as b on a.state_id=b.id
+   SELECT first_name, nam AS state 
+       FROM people AS a 
+       JOIN states as b on a.state_id=b.id
 );
 ```
 
