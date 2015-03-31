@@ -94,6 +94,8 @@ Edit /etc/postgresql/9.3/main/pg_hba.conf as root user, e.g.
 
 ```sudo gedit /etc/postgresql/9.3/main/pg_hba.conf```
 
+(Windows you will find the file at C:/Program Files/PostgreSQL/9.3/data/pg_hba.conf)
+
 and add 
 
 ```
