@@ -360,7 +360,7 @@ con = None
 try:
     con = psycopg2.connect(database='addresses', user='dbuser', password='unsicher')
     cur = con.cursor()
-    cur.execute('SELECpsycopg2.ErrorT * FROM people2')
+    cur.execute('SELECT * FROM people2')
     print cur.fetchall()
 except psycopg2.DatabaseError, e:
     print 'Error %s' % e
