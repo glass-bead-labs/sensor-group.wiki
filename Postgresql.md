@@ -337,9 +337,13 @@ COMMIT;
 
 ***Create Views for query simplification***
 
+```sql
 DROP VIEW IF EXISTS people2;
-CREATE VIEW people2 AS SELECT first_name, last_name, city, nam AS state FROM people AS a JOIN states AS b ON a.state_id=b.id;
+CREATE VIEW people2 AS 
+    SELECT first_name, last_name, city, nam AS state FROM people AS a JOIN states AS b ON     
+    a.state_id=b.id;
 SELECT * FROM people2;
+```
 
 
 
