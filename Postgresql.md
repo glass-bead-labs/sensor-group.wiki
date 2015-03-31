@@ -279,6 +279,20 @@ Now we can add a constraint to the state field of peoples that allows only for a
 ALTER TABLE people ADD FOREIGN KEY(state) REFERENCES states(abbr); 
 ```
 
+Consecutively 
+
+```sql
+INSERT INTO people VALUES (66, 'Hiller', 'Frank', '2030 Main Street', 'Hannover', 'XT', '55555');
+``` 
+
+will fail with 
+
+```
+ERROR: insert or update on table "people" violates foreign key constraint "people_state_fkey"
+SQL state: 23503
+Detail: Key (state)=(XT) is not present in table "states".
+```
+
 
 
 
