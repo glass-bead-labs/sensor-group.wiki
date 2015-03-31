@@ -295,6 +295,28 @@ SQL state: 23503
 Detail: Key (state)=(XT) is not present in table "states".
 ```
 
+**Joins**
+
+```sql
+SELECT first_name, last_name, street, city, nam AS state 
+    FROM people JOIN states ON state=abbr;
+```
+
+or more verbose (might be necessary if both tables have columns with the same name:
+
+```sql
+SELECT a.first_name, a.last_name, a.street, a.city, b.nam AS state 
+     FROM people AS a 
+     JOIN states AS b ON state=abbr;
+```
+
+The example shows a one-to-one relationship, for one-to-many see INNER JOIN, OUTER JOIN, LEFT JOIN and RIGHT JOIN;
+
+
+**Normalization**
+
+Run normalize.sql
+
 
 
 
