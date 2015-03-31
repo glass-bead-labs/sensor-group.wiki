@@ -31,6 +31,11 @@ brew install postgis
 
 Install following packages:
 
+From http://www.enterprisedb.com/products-services-training/pgdownload#windows
+I picked the InstallerVersion 9.3.6 for Win x86-64.
+When asked, create superuser postgres with password postgres (for now), leave the port (5432) alone.
+
+To add Postgis install 
 
 
 There is also a nice online resource www.sqlfiddle.com to test basic SQL.
