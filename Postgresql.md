@@ -448,3 +448,43 @@ EXPLAIN ANALYZE VERBOSE (
 
 ***The modern way - ORMs***
 
+***Schemas***
+
+Create Schema
+
+```sql
+DROP SCHEMA IF EXISTS geostuff;
+CREATE SCHEMA geostuff AUTHORIZATION dbuser;
+```
+
+**Getting Geodata**
+
+States http://www2.census.gov/geo/tiger/GENZ2013/cb_2013_us_state_500k.zip
+Please unzip the file.
+
+**Preparing the database for geospatial data - Installing the PostGIS extension**
+
+Postgis needs to be installed on the system (we choose a package that was already bundled with Postgis.
+
+```sql
+CREATE EXTENSION postgis;
+```
+
+**Import some geo data (ESRI shapefile)
+
+* http://www.bostongis.com/pgsql2shp_shp2pgsql_quickguide.bqg
+* First check coordinate system we are having unprojected NAD83
+* Find EPSG code here http://spatialreference.org/ref/epsg/4269/
+
+
+FROM COMMAND LINE:
+
+```
+shp2pgsql -s 4269 cb_2013_us_state_500k.shp geostuff.states | psql -U dbuser -d addresses
+```
+
+Creating geometries see http://postgis.net/docs/using_postgis_dbmanagement.html
+
+
+
+
