@@ -497,7 +497,7 @@ BEGIN;
     name varchar(30),
     geom geometry(POINT, 4326));
    ALTER TABLE geostuff.locations OWNER TO dbuser;
-   INSERT INTO geostuff.locations(name, geom) VALUES ('Sacramento',  ST_PointFromText('POINT(-121.468889 38.555555)', 4326)); 40.121389, -82.013056
+   INSERT INTO geostuff.locations(name, geom) VALUES ('Sacramento',  ST_PointFromText('POINT(-121.468889 38.555555)', 4326));
    -- it is x y which is lon lat (and not the other way around)
    INSERT INTO geostuff.locations(name, geom) VALUES ('Berlin',  ST_PointFromText('POINT(-81.794444 40.561111)', 4326)); 
    INSERT INTO geostuff.locations(name, geom) VALUES ('Dresden',  ST_PointFromText('POINT(-82.0131 40.1214)', 4326)); 
