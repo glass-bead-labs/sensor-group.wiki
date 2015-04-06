@@ -486,6 +486,24 @@ shp2pgsql -s 4269 cb_2013_us_state_500k.shp geostuff.states | psql -U dbuser -d 
 
 Creating geometries see http://postgis.net/docs/using_postgis_dbmanagement.html
 
-
+```sql
+BEGIN;
+   -- CREATE SOME POINT LOCATIONS
+   DROP TABLE IF EXISTS geostuff.locations;
+   DROP SEQUENCE IF EXISTS geostuff.locations_id;
+   CREATE SEQUENCE geostuff.locations_id START 1; 
+   CREATE TABLE geostuff.locations (
+	id integer PRIMARY KEY DEFAULT nextval('geostuff.locations_id'),
+	name varchar(30),
+	geom geometry(POINT, 4326));
+   ALTER TABLE geostuff.locations OWNER TO dbuser;
+   INSERT INTO geostuff.locations(name, geom) VALUES ('Sacramento',  ST_PointFromText('POINT(-121.468889 38.555555)', 4326)); 
+   -- it is x y which is lon lat (and not the other way around)
+   INSERT INTO geostuff.locations(name, geom) VALUES ('Berlin',  ST_PointFromText('POINT(-81.794444 40.561111)', 4326)); 
+   INSERT INTO geostuff.locations(name, geom) VALUES ('Dresden',  ST_PointFromText('POINT(-81.794444 40.561111)', 4326)); 
+   INSERT INTO geostuff.locations(name, geom) VALUES ('Berlin',  ST_PointFromText('POINT(-72.7725 41.613889)', 4326)); 
+COMMIT;
+SELECT name FROM geostuff.states WHERE ST_INTERSECTS(geom, ST_TRANSFORM((SELECT geom FROM geostuff.locations WHERE name like 'Sacramento'), 4269));
+```
 
 
