@@ -459,8 +459,9 @@ CREATE SCHEMA geostuff AUTHORIZATION dbuser;
 
 **Getting Geodata**
 
-States http://www2.census.gov/geo/tiger/GENZ2013/cb_2013_us_state_500k.zip
-Please unzip the file.
+* States http://www2.census.gov/geo/tiger/GENZ2013/cb_2013_us_state_500k.zip
+
+* Please unzip the file in your working directory.
 
 **Preparing the database for geospatial data - Installing the PostGIS extension**
 
