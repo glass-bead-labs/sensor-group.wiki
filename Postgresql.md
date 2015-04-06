@@ -493,17 +493,18 @@ BEGIN;
    DROP SEQUENCE IF EXISTS geostuff.locations_id;
    CREATE SEQUENCE geostuff.locations_id START 1; 
    CREATE TABLE geostuff.locations (
-	id integer PRIMARY KEY DEFAULT nextval('geostuff.locations_id'),
-	name varchar(30),
-	geom geometry(POINT, 4326));
+    id integer PRIMARY KEY DEFAULT nextval('geostuff.locations_id'),
+    name varchar(30),
+    geom geometry(POINT, 4326));
    ALTER TABLE geostuff.locations OWNER TO dbuser;
-   INSERT INTO geostuff.locations(name, geom) VALUES ('Sacramento',  ST_PointFromText('POINT(-121.468889 38.555555)', 4326)); 
+   INSERT INTO geostuff.locations(name, geom) VALUES ('Sacramento',  ST_PointFromText('POINT(-121.468889 38.555555)', 4326)); 40.121389, -82.013056
    -- it is x y which is lon lat (and not the other way around)
    INSERT INTO geostuff.locations(name, geom) VALUES ('Berlin',  ST_PointFromText('POINT(-81.794444 40.561111)', 4326)); 
-   INSERT INTO geostuff.locations(name, geom) VALUES ('Dresden',  ST_PointFromText('POINT(-81.794444 40.561111)', 4326)); 
+   INSERT INTO geostuff.locations(name, geom) VALUES ('Dresden',  ST_PointFromText('POINT(-82.0131 40.1214)', 4326)); 
    INSERT INTO geostuff.locations(name, geom) VALUES ('Berlin',  ST_PointFromText('POINT(-72.7725 41.613889)', 4326)); 
 COMMIT;
 SELECT name FROM geostuff.states WHERE ST_INTERSECTS(geom, ST_TRANSFORM((SELECT geom FROM geostuff.locations WHERE name like 'Sacramento'), 4269));
+
 ```
 
 
