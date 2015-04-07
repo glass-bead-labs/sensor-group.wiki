@@ -473,7 +473,7 @@ Postgis needs to be installed on the system (above we choose packages that were 
 CREATE EXTENSION postgis;
 ```
 
-**Import some geo data (ESRI shapefile)
+**Import some geo data (ESRI shapefile)**
 
 * http://www.bostongis.com/pgsql2shp_shp2pgsql_quickguide.bqg
 * First check coordinate system we are having unprojected NAD83
