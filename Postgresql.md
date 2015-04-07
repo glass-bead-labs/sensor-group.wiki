@@ -486,6 +486,8 @@ FROM COMMAND LINE:
 shp2pgsql -s 4269 cb_2013_us_state_500k.shp geostuff.states | psql -U dbuser -d addresses
 ```
 
+* A good way to look at and evaluate the result is [QGIS] (http://www.qgis.org/en/site/). It allows direct connections to your Postgresql installation.
+
 Creating geometries see http://postgis.net/docs/using_postgis_dbmanagement.html
 
 ```sql
