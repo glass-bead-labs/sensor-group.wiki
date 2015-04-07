@@ -581,3 +581,20 @@ SELECT ST_Distance(
 
 *2. Uniting California and Nevada*
 
+```sql
+BEGIN;
+    DROP TABLE IF EXISTS geostuff.regions;
+    DROP SEQUENCE IF EXISTS geostuff.regions_id;
+    CREATE SEQUENCE geostuff.regions_id START 1;
+    CREATE TABLE geostuff.regions (
+	id integer PRIMARY KEY DEFAULT nextval('geostuff.regions_id'),
+	name varchar(30),
+	geom geometry('Multipolygon', 4326)
+    );
+    ALTER TABLE geostuff.regions OWNER TO dbuser;
+    INSERT INTO geostuff.regions (name, geom) VALUES (
+	'CALIVADA',
+	(SELECT ST_UNION(ST_TRANSFORM(geom, 4326)) FROM geostuff.states WHERE name IN ('Nevada', 'California'))
+    );
+COMMIT;
+```
