@@ -509,7 +509,7 @@ SELECT name FROM geostuff.states WHERE ST_INTERSECTS(geom, ST_TRANSFORM((SELECT 
 
 ```
 
-**Spatial Join**
+**Spatial Joins**
 
 ```sql
 SELECT a.name, b.name FROM geostuff.locations AS a 
@@ -520,11 +520,34 @@ SELECT a.name, b.name FROM geostuff.locations AS a
 Now we are adding a city outside the US (which does not have a state associated with it).
 
 ```sql
-DELETE FROM geostuff.locations WHERE name like 'Canberr$';
+DELETE FROM geostuff.locations WHERE name like 'Canberr%';
 INSERT INTO geostuff.locations (name, geom) 
     VALUES ('Canberra', 
             ST_SetSRID(ST_GeomFromGeoJSON(
 		'{"type": "Point", "coordinates": [149.124417, -35.3075]}'),
 		4326));
 SELECT name, ST_AsGeoJSON(geom) as geojson FROM geostuff.locations;
+```
+
+Now we run the example above again. Compare the effect of the following queries:
+
+```sql
+-- this one is identical with just JOIN
+SELECT a.name, b.name FROM geostuff.locations AS a 
+    INNER JOIN geostuff.states AS b 
+	ON ST_Intersects(b.geom, ST_Transform(a.geom, 4269));
+```
+
+```sql 
+-- this one is identical with LEFT OUTER JOIN
+SELECT a.name, b.name FROM geostuff.locations AS a 
+    LEFT JOIN geostuff.states AS b 
+	ON ST_Intersects(b.geom, ST_Transform(a.geom, 4269));
+```
+
+```sql 
+-- this one is identical with RIGHT OUTER JOIN
+SELECT a.name, b.name FROM geostuff.locations AS a 
+    RIGHT JOIN geostuff.states AS b 
+	ON ST_Intersects(b.geom, ST_Transform(a.geom, 4269));
 ```
