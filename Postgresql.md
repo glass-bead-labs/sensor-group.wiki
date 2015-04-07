@@ -41,6 +41,8 @@ postgres -D /usr/local/var/postgres
 
 If there is a problem, and you're not worried about your data, there is no problem with `rm -rf /usr/local/var/postgres`, and then proceed to `initdb`. There's also a method to register postgres with launchctl, but that's out of scope for this wiki.
 
+VERIFY: The initial user on MacOS is the user you are currently using while setting up using peer authentication. Password authentication seems to work out of the box (unlike Ubuntu).
+
 *Windows*
 
 Install following packages:
@@ -59,7 +61,7 @@ There is also a nice online resource www.sqlfiddle.com to test basic SQL.
 
 **Command line basics**
 
-Use postgres user with peer authentication (peer authentication means that database user and system user have the same name):
+Use postgres user with peer authentication (peer authentication means that database user and system user have the same name) on Ubuntu (create a different superuser asap, see below), on MacOS the initial user is the user who created the database while logged on (VERIFY!):
 
 ```
 sudo -u postgres psql
@@ -465,7 +467,7 @@ CREATE SCHEMA geostuff AUTHORIZATION dbuser;
 
 **Preparing the database for geospatial data - Installing the PostGIS extension**
 
-Postgis needs to be installed on the system (we choose a package that was already bundled with Postgis.
+Postgis needs to be installed on the system (above we choose packages that were already bundled with Postgis).
 
 ```sql
 CREATE EXTENSION postgis;
@@ -507,4 +509,22 @@ SELECT name FROM geostuff.states WHERE ST_INTERSECTS(geom, ST_TRANSFORM((SELECT 
 
 ```
 
+**Spatial Join**
 
+```sql
+SELECT a.name, b.name FROM geostuff.locations AS a 
+    JOIN geostuff.states AS b 
+	ON ST_Intersects(b.geom, ST_Transform(a.geom, 4269));
+```
+
+Now we are adding a city outside the US (which does not have a state associated with it).
+
+```sql
+DELETE FROM geostuff.locations WHERE name like 'Canberr$';
+INSERT INTO geostuff.locations (name, geom) 
+    VALUES ('Canberra', 
+            ST_SetSRID(ST_GeomFromGeoJSON(
+		'{"type": "Point", "coordinates": [149.124417, -35.3075]}'),
+		4326));
+SELECT name, ST_AsGeoJSON(geom) as geojson FROM geostuff.locations;
+```
