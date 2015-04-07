@@ -568,9 +568,9 @@ SELECT a.first_name, a.last_name, a.city, c.state FROM people AS a LEFT JOIN (SE
 
 * The number of geospatial analysis and type conversion functions is extreme. PostGIS has also raster support. Well Create extension created about 1000 functions. You have to consult the documentation. But we start with some simple tasks.
 
-*1. Distance between Sacramento and Berlin:*
+*1. Distance between Sacramento and Berlin, OH:*
 
-* Reproject in a equidistant coordinate system: 
+* Reproject in a equidistant coordinate system, well the one I picked actually isn't.
 
 ```sql
 SELECT ST_Distance(
