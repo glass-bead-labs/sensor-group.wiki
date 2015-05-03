@@ -1,12 +1,17 @@
 **Installation**
 
-Documentation is here http://www.postgresql.org/
+You will find the documentation for Postgresql here http://www.postgresql.org/. We will work with version 9.3 
+which is usually the one included in the packaging systems of various OS.
 
-The installation examples below already include postgis (does not hurt to do load it right from the start).
+The installation examples below already include postgis (if not mentioned otherwise, it will not hurt to include it from the start).
 
 If you already have PostgreSQL on your system you could test with
 
-```
+```sh
+psql -c "SELECT version();"
+
+# or (Ubuntu)
+
 sudo -u postgres psql -c "SELECT version();"
 ```
 
@@ -27,7 +32,7 @@ You can also install it using homebrew:
 brew install postgis
 ```
 
-Homebrew may not create the database by default, but this command will create the DB in the standard location:
+Home brew may not create the database by default, but this command will create the DB in the standard location:
 
 ```
 initdb /usr/local/var/postgres
