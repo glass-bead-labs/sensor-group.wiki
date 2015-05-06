@@ -227,6 +227,8 @@ BEGIN;
 COMMIT;
 ```
 
+***CREATE, retrieve, UPDATE, DELETE (CRUD) operations***
+
 **SELECTING DATA**
 
 *Most basic*
