@@ -19,6 +19,7 @@ sudo -u postgres psql -c "SELECT version();"
 
 ```sh
 sudo apt-add-repository ppa:ubuntugis/ubuntugis-unstable
+sudo apt-get update
 sudo apt-get install postgresql-9.3-postgis-2
 ```
 
