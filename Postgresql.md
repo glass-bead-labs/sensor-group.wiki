@@ -1,9 +1,11 @@
 **Installation**
 
+Let's get through this very patiently and get anyone up and running (please help your neighbour if already done).
+
 You will find the documentation for Postgresql here http://www.postgresql.org/. We will work with version 9.3 
 which is usually the one included in the packaging systems of various OS.
 
-The installation examples below already include postgis (if not mentioned otherwise, it will not hurt to include it from the start).
+The installation examples below already include PostGis (if not mentioned otherwise, it will not hurt to include it from the start).
 
 If you already have PostgreSQL on your system you could test with
 
@@ -65,11 +67,16 @@ For using the defaults push enter (4 times).
 
 There is also a nice online resource www.sqlfiddle.com to test basic SQL.
 
+
 **Command line basics**
 
 Use postgres user with peer authentication (peer authentication means that database user and system user have the same name) on Ubuntu (create a different superuser asap, see below), on MacOS the initial user is the user who created the database while logged on (VERIFY!):
 
-```
+```sh
+psql 
+
+#or
+
 sudo -u postgres psql
 ```
 
