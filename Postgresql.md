@@ -83,7 +83,7 @@ sudo -u postgres psql # Ubuntu for now
 should give you a prompt. Create a new user:
 
 ```sql
-CREATE ROLE dbuser SUPERUSER LOGIN;
+CREATE ROLE dbuser CREATEDB LOGIN;
 ALTER ROLE dbuser PASSWORD "unsicher";
 ```
 
