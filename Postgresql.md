@@ -25,9 +25,7 @@ sudo apt-get install postgresql-9.3-postgis-2
 
 *MacOS*
 
-Try :  ```http://postgresapp.com/```
-
-You can also install it using homebrew:
+Using home brew:
 
 ```
 brew install postgis
@@ -48,6 +46,8 @@ postgres -D /usr/local/var/postgres
 If there is a problem, and you're not worried about your data, there is no problem with `rm -rf /usr/local/var/postgres`, and then proceed to `initdb`. There's also a method to register postgres with launchctl, but that's out of scope for this wiki.
 
 VERIFY: The initial user on MacOS is the user you are currently using while setting up using peer authentication. Password authentication seems to work out of the box (unlike Ubuntu).
+
+You could also use ```http://postgresapp.com/```
 
 *Windows*
 
@@ -73,7 +73,14 @@ Use postgres user with peer authentication (peer authentication means that datab
 sudo -u postgres psql
 ```
 
-should give you a prompt, exit with
+should give you a prompt. Create a new user:
+
+```sql
+CREATE ROLE dbuser SUPERUSER LOGIN;
+ALTER ROLE dbuser PASSWORD "unsicher";
+```
+
+exit with
 
 ```
 \q
@@ -82,32 +89,7 @@ should give you a prompt, exit with
 Use SQL from command line:
 
 ```sh
-sudo -u postgres psql -c "CREATE DATABASE addresses;" 
-sudo -u postgres psql -c "CREATE USER dbuser LOGIN;"
-sudo -u postgres psql -c "ALTER DATABASE addresses OWNER TO dbuser;"
-sudo -u postgres psql -c "ALTER USER dbuser PASSWORD 'unsicher';"
-```
-(never forget the ';' which concludes a SQL COMMAND, beware of SQL injection, 
-http://hackaday.com/2014/04/04/sql-injection-fools-speed-traps-and-clears-your-record/, of 
-course this is somewhat a joke)
-
-Connect to specific database:
-
-```sh
-sudo -u postgres psql addresses -c "CREATE SEQUENCE serial START 1;"
-```
-
-With a specific user:
-
-```sh
-psql addresses -U dbuser -c "CREATE TABLE people ( \
-    id integer PRIMARY KEY DEFAULT nextval('serial'), \
-    first_name varchar(30),  \
-    last_name varchar(30), \
-    street varchar(30), \
-    city varchar(30), \
-    state varchar(2), \
-    zip_code varchar(30));"
+psql -U dbuser -c "CREATE DATABASE addresses;" 
 ```
 
 * Now it is all the sudden a capital -U flag, well psql is a different command than sudo
@@ -136,6 +118,35 @@ Restart the postgresql service in order to make changes available:
 ```
 sudo service postgresql restart
 ```
+
+psql -c "CREATE USER dbuser LOGIN;"
+psql -c "ALTER DATABASE addresses OWNER TO dbuser;"
+sudo -u postgres psql -c "ALTER USER dbuser PASSWORD 'unsicher';"
+```
+(never forget the ';' which concludes a SQL COMMAND, beware of SQL injection, 
+http://hackaday.com/2014/04/04/sql-injection-fools-speed-traps-and-clears-your-record/, of 
+course this is somewhat a joke)
+
+Connect to specific database:
+
+```sh
+sudo -u postgres psql addresses -c "CREATE SEQUENCE serial START 1;"
+```
+
+With a specific user:
+
+```sh
+psql addresses -U dbuser -c "CREATE TABLE people ( \
+    id integer PRIMARY KEY DEFAULT nextval('serial'), \
+    first_name varchar(30),  \
+    last_name varchar(30), \
+    street varchar(30), \
+    city varchar(30), \
+    state varchar(2), \
+    zip_code varchar(30));"
+```
+
+
 
 
 Now try the example above again.
