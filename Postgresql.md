@@ -129,13 +129,11 @@ And now again:
 
 ***Create the first database***
 
-``
+```
 psql -U dbuser -c "CREATE DATABASE addresses;" 
 psql -U dbuser -c "ALTER DATABASE addresses OWNER TO dbuser;"
 ```
-(never forget the ';' which concludes a SQL COMMAND, beware of SQL injection, 
-http://hackaday.com/2014/04/04/sql-injection-fools-speed-traps-and-clears-your-record/, of 
-course this is somewhat a joke)
+(never forget the ';' which concludes a SQL COMMAND)
 
 Connect to specific database:
 
@@ -433,6 +431,8 @@ try:
 except psycopg2.DatabaseError, e:
     print 'Error %s' % e
 ```
+
+Beware of SQL injection, http://hackaday.com/2014/04/04/sql-injection-fools-speed-traps-and-clears-your-record/, of course this is somewhat a joke. Clean at least semicolons out of your data, use functions and SQL templates that make your data safe, consider ORMs (Object Relational Mappers, like Django ORM or SQL Alchemy).
 
 **Optimization**
 
