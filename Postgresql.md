@@ -133,6 +133,7 @@ And now again:
 psql -U dbuser -c "CREATE DATABASE addresses;" 
 psql -U dbuser -c "ALTER DATABASE addresses OWNER TO dbuser;"
 ```
+
 (never forget the ';' which concludes a SQL COMMAND)
 
 Connect to specific database:
