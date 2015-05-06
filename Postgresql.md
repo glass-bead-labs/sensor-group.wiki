@@ -77,7 +77,7 @@ psql
 
 #or
 
-sudo -u postgres psql
+sudo -u postgres psql # Ubuntu for now
 ```
 
 should give you a prompt. Create a new user:
@@ -100,7 +100,7 @@ psql -U dbuser -c "CREATE DATABASE addresses;"
 ```
 
 * Now it is all the sudden a capital -U flag, well psql is a different command than sudo
-* Whoopsie, this will probably fail, since we need to allow password authentication first
+* Whoopsie, this will probably fail (on Ubuntu), since we need to allow password authentication first
 
 **Setting up password authentication**
 
@@ -120,7 +120,7 @@ local     all        all               md5
 
 ... where the permissions are set (in this case, all local users can access all local databases via password authentication). *However* the user still has to be allowed to access the particular database and table.
 
-Restart the postgresql service in order to make changes available:
+Restart the PostgreSQL service in order to make changes available:
 
 ```
 sudo service postgresql restart
