@@ -96,10 +96,18 @@ exit with
 Use SQL from command line:
 
 ```sh
-psql -U dbuser -c "CREATE DATABASE addresses;" 
+sudo -u postgres psql -c "CREATE DATABASE addresses;" 
+sudo -u postgres psql -c "ALTER DATABASE addresses OWNER TO dbuser;"
+```
+
+Connect to the new database using the new user:
+
+```sh 
+psql addresses -U dbuser
 ```
 
 * Now it is all the sudden a capital -U flag, well psql is a different command than sudo
+Did it work?
 * Whoopsie, this will probably fail (on Ubuntu), since we need to allow password authentication first
 
 **Setting up password authentication**
@@ -125,18 +133,13 @@ Restart the PostgreSQL service in order to make changes available:
 ```
 sudo service postgresql restart
 ```
-And now again:
 
 ***Create the first database***
 
-```
-psql -U dbuser -c "CREATE DATABASE addresses;" 
-psql -U dbuser -c "ALTER DATABASE addresses OWNER TO dbuser;"
-```
 
 (never forget the ';' which concludes a SQL COMMAND)
 
-Connect to specific database:
+Connect to specific database using specific user:
 
 ```sh
 psql addresses -U dbuser -c "CREATE SEQUENCE serial START 1;"
