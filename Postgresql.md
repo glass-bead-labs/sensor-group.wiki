@@ -118,10 +118,13 @@ Restart the postgresql service in order to make changes available:
 ```
 sudo service postgresql restart
 ```
+And now again:
 
-psql -c "CREATE USER dbuser LOGIN;"
-psql -c "ALTER DATABASE addresses OWNER TO dbuser;"
-sudo -u postgres psql -c "ALTER USER dbuser PASSWORD 'unsicher';"
+***Create the first database***
+
+``
+psql -U dbuser -c "CREATE DATABASE addresses;" 
+psql -U dbuser -c "ALTER DATABASE addresses OWNER TO dbuser;"
 ```
 (never forget the ';' which concludes a SQL COMMAND, beware of SQL injection, 
 http://hackaday.com/2014/04/04/sql-injection-fools-speed-traps-and-clears-your-record/, of 
@@ -130,12 +133,7 @@ course this is somewhat a joke)
 Connect to specific database:
 
 ```sh
-sudo -u postgres psql addresses -c "CREATE SEQUENCE serial START 1;"
-```
-
-With a specific user:
-
-```sh
+psql addresses -U dbuser -c "CREATE SEQUENCE serial START 1;"
 psql addresses -U dbuser -c "CREATE TABLE people ( \
     id integer PRIMARY KEY DEFAULT nextval('serial'), \
     first_name varchar(30),  \
@@ -145,11 +143,6 @@ psql addresses -U dbuser -c "CREATE TABLE people ( \
     state varchar(2), \
     zip_code varchar(30));"
 ```
-
-
-
-
-Now try the example above again.
 
 **Making life easier: pgadmin***
 
