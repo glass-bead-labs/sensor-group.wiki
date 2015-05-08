@@ -1,3 +1,5 @@
+Find the revised second part on PostGIS here https://github.com/glass-bead-labs/sensor-group/wiki/PostGIS
+
 **Installation**
 
 Let's get through this very patiently and get anyone up and running (please help your neighbour if already done).
