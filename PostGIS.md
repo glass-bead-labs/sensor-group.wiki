@@ -87,6 +87,12 @@ SELECT name FROM geostuff.states WHERE ST_INTERSECTS(geom, ST_TRANSFORM((SELECT 
 
 ```
 
+Create geo-spatial Indexes on geometry field to support geographic operations.
+
+```sql
+CREATE INDEX geom_gix ON geostuff.states USING GIST(geom);
+```
+
 **Spatial Joins**
 
 ```sql
