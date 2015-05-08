@@ -197,3 +197,20 @@ SELECT * FROM geostuff.states
     WHERE ST_Intersects(geom, (SELECT geom FROM geostuff.states WHERE name = 'Nevada')) 
     AND NOT name='Nevada'
 ```
+
+*5. Ouput transformations*
+
+Bounding boxes
+
+```sql
+SELECT gid, ST_Envelope(geom) FROM geostuff.states
+```
+
+Centroids
+
+```sql
+SELECT gid, ST_Centroid(geom) FROM geostuff.states
+```
+
+Buffers
+Simplified
