@@ -54,11 +54,13 @@ shp2pgsql -s 4269 cb_2013_us_state_500k.shp geostuff.states | psql -U dbuser -d 
 
 Or use
 
-shp2pgsql-gui (Ubuntu, Mac?)
+```shp2pgsql-gui``` (Ubuntu, Mac?)
 
-pgShapeloader (Windows)
+```pgShapeloader``` (Windows)
 
 Use same parameters as above.
+
+See also http://suite.opengeo.org/4.1/dataadmin/pgGettingStarted/pgshapeloader.html
 
 * A good way to look at and evaluate the result is [QGIS] (http://www.qgis.org/en/site/). It allows direct connections to your Postgresql installation.
 
