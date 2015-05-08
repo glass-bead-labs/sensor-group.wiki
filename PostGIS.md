@@ -176,3 +176,10 @@ BEGIN;
     );
 COMMIT;
 ```
+
+*3. States bigger than Ohio*
+
+```
+SELECT * FROM geostuff.states 
+    WHERE ST_AREA(geom) > ST_AREA((SELECT geom FROM geostuff.states WHERE name='Ohio'))
+```
