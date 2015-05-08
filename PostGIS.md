@@ -1,4 +1,22 @@
+**Only if you did not attend yesterday's workshop**
+
+```sql
+CREATE ROLE dbuser LOGIN SUPERUSER CREATEDB;
+ALTER ROLE dbuser PASSWORD 'unsicher';
+CREATE DATABASE addresses;
+ALTER DATABASE addresses OWNER to dbuser;
+```
+
+Or do the equivalent steps in pgadmin. 
+
+Then connect to Database addresses using user dbuser. 
+
 ***Schemas***
+
+Schemas address three problems:
+- different user permissions for core data and user views and experiments
+- SQL queries do not work across Databases but across schemas in the same database allows for data organization
+- sort of a folder system to organize data
 
 Create Schema
 
@@ -33,6 +51,14 @@ FROM COMMAND LINE:
 ```
 shp2pgsql -s 4269 cb_2013_us_state_500k.shp geostuff.states | psql -U dbuser -d addresses
 ```
+
+Or use
+
+shp2pgsql-gui (Ubuntu, Mac?)
+
+pgShapeloader (Windows)
+
+Use same parameters as above.
 
 * A good way to look at and evaluate the result is [QGIS] (http://www.qgis.org/en/site/). It allows direct connections to your Postgresql installation.
 
