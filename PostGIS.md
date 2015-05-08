@@ -179,7 +179,15 @@ COMMIT;
 
 *3. States bigger than Ohio*
 
-```
+```sql
 SELECT * FROM geostuff.states 
     WHERE ST_AREA(geom) > ST_AREA((SELECT geom FROM geostuff.states WHERE name='Ohio'))
+```
+
+*4. States neighboring Nevada*
+
+```sql
+SELECT * FROM geostuff.states 
+    WHERE ST_Intersects(geom, (SELECT geom FROM geostuff.states WHERE name = 'Nevada')) 
+    AND NOT name='Nevada'
 ```
